@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work with Shahid: Shopify for large catalogues and AI shopping agents</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Shopify search, filters and catalogue structure for big catalogues, AI shopping agents for Shopify, fix sprints and Brevo email setup.">
+<meta name="theme-color" content="#07090F">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='900' fill='%23EDEDEA' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='50' cy='46' r='4' fill='%233B5BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#07090F;--bg-2:#0C0F17;--panel:#10131C;
+  --line:rgba(237,237,234,.09);--line-2:rgba(237,237,234,.18);
+  --fg:#EDEDEA;--fg-2:#9EA2AC;--fg-3:#80858F;
+  --cobalt:#3B5BFF;--accent-t:#6680FF;--ice:#B9CBFF;
+  --f:"Archivo",system-ui,sans-serif;--m:"DM Mono",ui-monospace,monospace;
+  --wrap:1120px;--gutter:clamp(16px,4vw,48px);
+}
+[data-theme="light"]{
+  --bg:#F4F4F1;--bg-2:#ECECE8;--panel:#FFFFFF;
+  --line:rgba(11,13,20,.09);--line-2:rgba(11,13,20,.18);
+  --fg:#0B0D14;--fg-2:#4F5460;--fg-3:#62666F;
+  --cobalt:#2E4AE6;--accent-t:#2E4AE6;--ice:#2E4AE6;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.k{font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3)}
+.k.on{color:var(--accent-t)}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.035em}
+p{margin:0 0 1em;color:var(--fg-2)}
+strong{color:var(--fg);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.top .name{font-weight:900;text-transform:uppercase;letter-spacing:-.04em;font-variation-settings:"wdth" 112;text-decoration:none}
+.top .name i{font-style:normal;color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line-2);font:600 15px var(--f);text-decoration:none;color:var(--fg);background:transparent;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--fg-2)}
+.btn.solid{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.solid:hover{filter:brightness(1.1)}
+.hero{padding:clamp(40px,9vw,110px) 0 clamp(40px,7vw,80px)}
+.hero h1{font-size:clamp(38px,7vw,88px);font-weight:900;font-variation-settings:"wdth" 112;max-width:15ch;margin:18px 0 24px}
+.hero h1 em{font-style:normal;color:var(--accent-t)}
+.hero .lede{font-size:clamp(17px,2vw,21px);max-width:58ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:48px}
+.facts div{background:var(--bg);padding:18px 20px}
+.facts b{display:block;font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.04em;color:var(--fg)}
+.facts span{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sh h2{font-size:clamp(30px,4.6vw,56px);font-weight:900;font-variation-settings:"wdth" 110;margin-top:12px}
+.sh p{max-width:44ch;margin:0}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:24px;display:flex;flex-direction:column}
+.card .top2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h3{font-size:clamp(21px,2.4vw,26px);font-weight:800}
+.price{font:600 15px var(--m);color:var(--accent-t);white-space:nowrap}
+.card .for{margin:10px 0 16px}
+.card dl{margin:0;display:grid;gap:14px}
+.card dt{font:500 10.5px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);margin-bottom:4px}
+.card dd{margin:0;color:var(--fg-2);font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--fg-2);font-size:15px}
+.card li{margin-bottom:4px}
+.card li::marker{color:var(--cobalt)}
+.hourly{margin-top:16px;padding:18px 22px;border:1px dashed var(--line-2);border-radius:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hourly p{margin:0}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg-2)}
+.pc .num{font-size:clamp(34px,4vw,48px);font-weight:900;letter-spacing:-.05em;color:var(--fg);line-height:1}
+.pc .num small{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);display:block;margin-top:8px}
+.pc h3{font-size:20px;font-weight:800;margin:18px 0 10px}
+.pc p{font-size:15px}
+.pc .links{display:flex;gap:16px;flex-wrap:wrap;font:500 12px var(--m);letter-spacing:.12em;text-transform:uppercase}
+.pc .links a{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.note{margin-top:18px;font-size:14px;color:var(--fg-3)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{border-top:2px solid var(--cobalt);padding-top:14px;counter-increment:s}
+.steps li::before{content:"0" counter(s);font:500 12px var(--m);color:var(--accent-t);letter-spacing:.16em;display:block;margin-bottom:8px}
+.steps b{display:block;margin-bottom:6px}
+.steps p{font-size:14.5px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{font-size:20px;font-weight:800;margin-bottom:14px}
+.box p,.box li{font-size:15px}
+.box ul{margin:0;padding-left:18px;color:var(--fg-2)}
+.box li{margin-bottom:8px}
+.box li::marker{color:var(--cobalt)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font:500 10.5px var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+td{color:var(--fg-2)}
+td:first-child{color:var(--fg);font-weight:600}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 20px var(--m);color:var(--accent-t);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:12px 0 0;max-width:70ch}
+.end{text-align:left}
+.end h2{font-size:clamp(34px,6vw,72px);font-weight:900;font-variation-settings:"wdth" 112;max-width:16ch;margin:14px 0 20px}
+.mail{font:600 clamp(18px,2.6vw,26px) var(--f);color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line-2);overflow-wrap:anywhere}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+@media (max-width:900px){.svc,.proof,.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.card,.pc,.box{padding:20px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#top" id="top">Shahid<i>.</i></a>
+    <a class="btn" href="mailto:shahidafrid97419@gmail.com?subject=Shopify%20project">Email me</a>
+  </header>
+
+  <div class="hero">
+    <div class="k on">Freelance · Shopify and AI</div>
+    <h1>Shopify for <em>large catalogues</em> and AI shopping agents.</h1>
+    <p class="lede">I'm Shahid, a software engineer in Bengaluru. My day job is a Shopify store with about 145,000 industrial parts in the UAE and Saudi Arabia, where I run the search, the filters, the AI shopping agent and the integrations. If your store has too many products to browse, or buyers who search by part number, that is the work I know.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="mailto:shahidafrid97419@gmail.com?subject=Book%20a%2020-minute%20call&amp;body=Store%20URL%3A%0AWhat%20you%20need%20help%20with%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20(with%20your%20time%20zone)%3A">Book a 20-minute call</a>
+      <a class="btn" href="#services">See services and prices</a>
+    </div>
+    <div class="facts">
+      <div><b>9+ months</b><span>AI agent live on a real store</span></div>
+      <div><b>220+</b><span>search filters I set up</span></div>
+      <div><b>24</b><span>Shopify theme builds shipped</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="k">Services</div><h2>Four things I do well</h2></div>
+      <p>Every price is a starting point. After a short call I send a fixed quote for your exact scope, and it does not move unless the scope does.</p>
+    </div>
+    <div class="svc">
+      <article class="card">
+        <div class="top2"><h3>Shopify fix sprint</h3><span class="price">from $150</span></div>
+        <p class="for">For a store with something broken right now: a bug, a slow page, or two apps fighting each other.</p>
+        <dl>
+          <div><dt>Scope</dt><dd>One clearly described problem in your theme or app setup, for example a broken add-to-cart, an app script that breaks a button, a layout bug on mobile, or a slow template.</dd></div>
+          <div><dt>Deliverables</dt><dd><ul><li>The fix, made on a copy of your theme first</li><li>A short note on the cause and what changed</li><li>Before and after speed numbers for speed work</li><li>Published only after you approve it</li></ul></dd></div>
+          <div><dt>Timeline</dt><dd>2 to 3 working days.</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="top2"><h3>Search, filters and catalogue structure</h3><span class="price">from $750</span></div>
+        <p class="for">For stores with 5,000+ products where buyers can't find what they came for.</p>
+        <dl>
+          <div><dt>Scope</dt><dd>An audit of your search with real queries, including part numbers and misspellings. A category structure kept in metafields instead of hand-built pages. Filters on collection and search pages, and subcategory navigation and breadcrumbs that build themselves from that structure.</dd></div>
+          <div><dt>Deliverables</dt><dd><ul><li>A written audit with the queries that fail today</li><li>The category map, set up in your store</li><li>Filters configured and the theme updated</li><li>A retest of the same queries after the work</li></ul></dd></div>
+          <div><dt>Timeline</dt><dd>1 to 3 weeks, depending on catalogue size.</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="top2"><h3>AI shopping agent for Shopify</h3><span class="price">from $1,200 + $150/month</span></div>
+        <p class="for">For stores where buyers ask questions before they buy, or paste a part number and want an answer.</p>
+        <dl>
+          <div><dt>Scope</dt><dd>A Claude-based chat agent on your store that searches your real catalogue, answers in plain language, adds to cart and opens checkout inside the chat. It is built on Shopify's open-source agent reference app and Shopify's own MCP servers, tuned to how your products are searched. Lead capture when a chat does not end in a sale.</dd></div>
+          <div><dt>Deliverables</dt><dd><ul><li>The agent installed on your store as an app, with the chat widget in your theme</li><li>Search tuned and tested on your top queries</li><li>Hosting set up on an account you own</li><li>A handover call and a short written guide</li></ul></dd></div>
+          <div><dt>Timeline</dt><dd>2 to 4 weeks.</dd></div>
+          <div><dt>Monthly upkeep</dt><dd>Monitoring, fixes, prompt and model updates, and changes when Shopify updates its APIs.</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="top2"><h3>Brevo email setup</h3><span class="price">from $250</span></div>
+        <p class="for">For stores whose emails land in spam, or that want to start email campaigns without risking their main domain.</p>
+        <dl>
+          <div><dt>Scope</dt><dd>A sending domain authenticated with SPF, DKIM and DMARC, connected to Brevo, with replies going back to your main inbox. Your contact list validated and imported, and one campaign template.</dd></div>
+          <div><dt>Deliverables</dt><dd><ul><li>DNS records added and verified</li><li>Brevo account configured and tested</li><li>A cleaned, imported list</li><li>A test send with the authentication results</li></ul></dd></div>
+          <div><dt>Timeline</dt><dd>2 to 4 working days, once I have DNS access.</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="hourly">
+      <p><strong>Anything else on Shopify, Node or TypeScript:</strong> $20 an hour, with a time log sent with each invoice.</p>
+      <a class="btn" href="mailto:shahidafrid97419@gmail.com?subject=Hourly%20work">Ask about it</a>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="k">Proof</div><h2>Work that is live today</h2></div>
+      <p>All of this was built for the industrial distributor I work for, Creative Industrial Automation. Everything below is live, so you can test it yourself.</p>
+    </div>
+    <div class="proof">
+      <div class="pc">
+        <div class="num">Since Feb 2026<small>AI agent selling on a live store</small></div>
+        <h3>An assistant that answers buyers and fills the cart</h3>
+        <p>Buyers type what they need in their own words, or paste a part number. The agent searches about 145,000 products, shows matching parts with prices, adds them to the cart and opens checkout, all inside the chat. It also has a full search page of its own.</p>
+        <div class="links"><a href="https://shxhid.is-a.dev/#/case/agent" target="_blank" rel="noopener">How it works</a><a href="https://www.creativeautomation.ae/pages/tia" target="_blank" rel="noopener">Try it live</a></div>
+      </div>
+      <div class="pc">
+        <div class="num">220+ filters<small>on collection and search pages</small></div>
+        <h3>Search that finds part numbers, even mistyped</h3>
+        <p>The store's second most searched term is a part number, and people often type it with a zero instead of the letter O. That version still ends in a click 90% of the time. Behind it: 270+ category pages built from one structure, so new categories don't need new pages.</p>
+        <div class="links"><a href="https://shxhid.is-a.dev/#/case/apps" target="_blank" rel="noopener">Search and apps</a><a href="https://shxhid.is-a.dev/#/case/storefront" target="_blank" rel="noopener">Catalogue structure</a></div>
+      </div>
+      <div class="pc">
+        <div class="num">100+ carriers<small>live delivery prices in the cart</small></div>
+        <h3>Shipping costs shown before checkout</h3>
+        <p>Buyers used to find out the delivery price only at checkout. Now the cart shows live prices from a courier network, by city, with cash-on-delivery charges shown separately. The account's keys never reach the browser.</p>
+        <div class="links"><a href="https://shxhid.is-a.dev/#/case/shipping" target="_blank" rel="noopener">How it works</a></div>
+      </div>
+      <div class="pc">
+        <div class="num">14,132 delivered<small>0.11% unsubscribed</small></div>
+        <h3>Email that reaches the inbox</h3>
+        <p>Old customer records cleaned and split into audiences, a separate sending domain authenticated with SPF, DKIM and DMARC, then six campaigns. Delivery on the event series went from 96.52% to 99.54%.</p>
+        <div class="links"><a href="https://shxhid.is-a.dev/#/case/campaigns" target="_blank" rel="noopener">The full story</a></div>
+      </div>
+    </div>
+    <p class="note">No client reviews yet: I'm new to freelancing. A fix sprint is a small, low-risk way to see how I work.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sh"><div><div class="k">How I work</div><h2>From first email to handover</h2></div></div>
+    <ol class="steps">
+      <li><b>Call</b><p>20 minutes on what is wrong or what you want, with your store open.</p></li>
+      <li><b>Quote</b><p>A one-page scope with a fixed price and dates, within one working day.</p></li>
+      <li><b>Build</b><p>On a copy of your theme or a dev store, never straight on your live site.</p></li>
+      <li><b>Review</b><p>You check it on a preview link. I publish only when you say so.</p></li>
+      <li><b>Support</b><p>I fix anything that breaks in what I delivered during the support period.</p></li>
+    </ol>
+    <div class="cols" style="margin-top:28px">
+      <div class="box">
+        <h3>Working hours</h3>
+        <p>I take a small number of projects alongside a full-time role, so freelance work happens in the evenings (India time) and on Sundays. Replies within one working day.</p>
+        <table>
+          <thead><tr><th>Your time zone</th><th>Calls and live chat</th></tr></thead>
+          <tbody>
+            <tr><td>India (IST)</td><td>Mon–Sat 7:30–11:30 pm · Sun</td></tr>
+            <tr><td>UAE and Oman (GST)</td><td>Mon–Sat 6:00–10:00 pm</td></tr>
+            <tr><td>Saudi, Qatar, Kuwait</td><td>Mon–Sat 5:00–9:00 pm</td></tr>
+            <tr><td>UK (GMT)</td><td>Mon–Sat 2:00–6:00 pm</td></tr>
+            <tr><td>US East (EST)</td><td>Mon–Sat 9:00 am–1:00 pm</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0;font-size:13.5px">UK and US times move one hour later when clocks go forward in summer.</p>
+      </div>
+      <div class="box">
+        <h3>Payment</h3>
+        <ul>
+          <li><strong>Fix sprint:</strong> paid before I start.</li>
+          <li><strong>Projects from $750:</strong> 50% to start, 50% when you approve the work and before it is published or handed over.</li>
+          <li><strong>AI agent upkeep:</strong> billed monthly in advance; stop any month with notice before the next invoice.</li>
+          <li><strong>Hourly work:</strong> invoiced weekly with a time log.</li>
+          <li>Invoices in USD, paid by PayPal or international bank transfer. Each side covers its own transfer fees.</li>
+          <li>Apps, hosting, AI usage and email plans are billed to your own accounts. I estimate them before we start.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Who owns the code</h3>
+        <p>Once the final invoice is paid, the code I write for you is yours, and it lives in your store or your repository. Open-source parts keep their own licences: the AI agent, for example, builds on Shopify's open-source reference app. I reuse general know-how between projects, never your data, designs or private code, and I don't show your project publicly without your written OK.</p>
+      </div>
+      <div class="box">
+        <h3>Support after delivery</h3>
+        <ul>
+          <li><strong>Fix sprint:</strong> 7 days of follow-up fixes on the same issue.</li>
+          <li><strong>Projects:</strong> 30 days of bug fixes on what I delivered.</li>
+          <li><strong>AI agent:</strong> covered by the monthly upkeep for as long as it runs.</li>
+          <li>New features or changes after delivery are quoted separately or done hourly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sh"><div><div class="k">FAQ</div><h2>Questions store owners ask</h2></div></div>
+    <details><summary>Do I need to give you my store password?</summary><p>No. I send a collaborator request from my Shopify Partner account. You approve it in your admin and choose which areas I can see, and you can remove my access at any time.</p></details>
+    <details><summary>Will you work on my live store?</summary><p>I work on a copy of your theme, or on a development store for bigger builds. Nothing goes live until you have checked a preview and said yes.</p></details>
+    <details><summary>What will the AI agent cost me to run?</summary><p>Two things on top of the upkeep: hosting for the agent's backend and the AI model usage, both on accounts in your name. Both depend on your traffic, so I estimate them for your store before you commit.</p></details>
+    <details><summary>Can it answer from my catalogue only?</summary><p>It searches your Shopify catalogue through Shopify's own tools and only links to real product pages in your store. When a request is vague, it asks a follow-up question to narrow it down instead of guessing.</p></details>
+    <details><summary>What if the scope changes halfway?</summary><p>I tell you before doing anything outside the agreed scope, with a price, and you decide. The original quote stays as it was.</p></details>
+    <details><summary>Do you sign NDAs?</summary><p>Yes, before or after the first call, whichever you prefer.</p></details>
+    <details><summary>Why are your prices lower than agencies'?</summary><p>I'm one engineer with no sales team and I'm building my freelance track record. The price is lower, but the work is held to the same standard as the systems above, which are live and used by real buyers.</p></details>
+  </div>
+</section>
+
+<section class="end" id="contact">
+  <div class="wrap">
+    <div class="k on">Next step</div>
+    <h2>Tell me what is slowing your store down.</h2>
+    <p>Send your store URL and one line about the problem. I'll reply within one working day with questions or a time for a call.</p>
+    <p><a class="mail" href="mailto:shahidafrid97419@gmail.com?subject=Shopify%20project">shahidafrid97419@gmail.com</a></p>
+    <div class="cta-row"><a class="btn solid" href="mailto:shahidafrid97419@gmail.com?subject=Book%20a%2020-minute%20call&amp;body=Store%20URL%3A%0AWhat%20you%20need%20help%20with%3A%0ATwo%20or%20three%20times%20that%20suit%20you%20(with%20your%20time%20zone)%3A">Book a 20-minute call</a></div>
+  </div>
+</section>
+
+<div class="wrap"><footer>Shahid Afrid · Bengaluru, India · Prices in USD</footer></div>
+</body>
+</html>
